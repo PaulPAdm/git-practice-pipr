@@ -3,6 +3,7 @@
 from angle import Angle
 
 FULL_CIRCLE = 360 * 3600  # pełny obrót w sekundach kątowych
+HALF_CIRCLE = FULL_CIRCLE // 2
 
 
 class Azimuth:
@@ -31,9 +32,16 @@ class Azimuth:
         return Azimuth(seconds=self._seconds + other.to_seconds())
 
     def __sub__(self, other):
-        """Azymut - kąt (Angle) = azymut; azymut - azymut = kąt (Angle)."""
+        """Azymut - kąt (Angle) = azymut; azymut - azymut = kąt (Angle).
+
+        Różnica dwóch azymutów to najkrótszy obrót od `other` do `self`,
+        czyli wartość z zakresu (-180°, 180°].
+        """
         if isinstance(other, Azimuth):
-            return Angle(seconds=self._seconds - other.to_seconds())
+            difference = (self._seconds - other.to_seconds()) % FULL_CIRCLE
+            if difference > HALF_CIRCLE:
+                difference = difference - FULL_CIRCLE
+            return Angle(seconds=difference)
         return Azimuth(seconds=self._seconds - other.to_seconds())
 
     def __eq__(self, other):
