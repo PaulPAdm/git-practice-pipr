@@ -49,3 +49,15 @@ def test_difference_at_180_degrees():
     assert Azimuth(180) - Azimuth(0) == Angle(180)
     assert Azimuth(0) - Azimuth(180) == Angle(180)
     assert Azimuth(181) - Azimuth(0) == Angle(-179)
+
+
+def test_to_compass():
+    assert Azimuth(0).to_compass() == "N"
+    assert Azimuth(130).to_compass() == "SE"
+    assert Azimuth(270).to_compass() == "W"
+    assert Azimuth(350).to_compass() == "N"
+
+
+def test_to_compass_sector_boundary():
+    assert Azimuth(22, 29, 59).to_compass() == "N"
+    assert Azimuth(22, 30).to_compass() == "NE"
